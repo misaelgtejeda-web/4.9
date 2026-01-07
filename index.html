@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Mi Empresa</title>
+    <!-- Configuración para evitar el 404 en GitHub Pages: El archivo DEBE llamarse index.html -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;700&family=Montserrat:wght@400;700&family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+        .animate-wiggle { animation: wiggle 0.5s ease-in-out infinite; }
+        html { scroll-behavior: smooth; }
+        body { 
+          margin: 0;
+          padding: 0;
+          letter-spacing: 0px; 
+          background-color: #f3f4f6;
+          min-height: 100vh;
+        }
+        .content-wrapper {
+          padding-left: 5%;
+          padding-right: 5%;
+          max-width: 1400px;
+          margin: 0 auto;
+        }
+        .header-sticky { 
+          position: sticky; 
+          top: 0; 
+          z-index: 50; 
+          transition: transform 0.3s ease-in-out; 
+        }
+        .header-hidden { transform: translateY(-100%); }
+        img { max-width: 100%; height: auto; }
+        @media (max-width: 640px) {
+          .content-wrapper { padding-left: 5%; padding-right: 5%; }
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <div id="header-container" class="header-sticky">
+        <header class="flex items-center p-4 bg-white/90 backdrop-blur-md shadow-sm" style="margin-bottom: 20px">
+            <div class="content-wrapper flex items-center w-full">
+                
+                <h1 style="font-size: 24px; font-family: 'Inter', sans-serif; color: #1f2937;">Mi Empresa</h1>
+            </div>
+        </header>
+        <nav style="background-color: #ffffff; font-family: 'Inter', sans-serif; font-size: 16px;" class="shadow-md">
+            <ul class="flex flex-wrap justify-center gap-4 md:gap-8 p-4 m-0 list-none">
+                
+                    <li><a href="#sec-1" style="color: #333333; text-decoration: none;" class="hover:opacity-70 transition-opacity font-medium">Sobre Nosotros</a></li>
+                
+            </ul>
+        </nav>
+    </div>
+
+    <main class="content-wrapper py-10">
+        
+            <section id="sec-1" style="margin-top: 0px; text-align: center; scroll-margin-top: 120px;">
+                <h2 style="font-size: 32px; color: #000000; font-family: 'Inter', sans-serif; margin-bottom: 1rem;">Sobre Nosotros</h2>
+                <div style="font-size: 18px; color: #374151; font-family: 'Inter', sans-serif; line-height: 1.6;">
+                    <p class="mb-4">Bienvenidos a nuestra página web personalizada.</p>
+                </div>
+                
+                <div class="mt-8 flex flex-wrap gap-4 justify-center">
+                   
+                </div>
+            </section>
+        
+    </main>
+
+    <footer class="py-12 text-center border-t border-gray-200/20 bg-black/5 mt-20">
+        <div class="content-wrapper">
+            <p style="color: #666666; opacity: 0.8; font-size: 0.9rem;">© 2024 Mi Empresa. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos del carrusel inyectados de forma segura
+        const sectionsData = {};
+
+        function nextImage(id) {
+            const data = sectionsData[id];
+            if(!data) return;
+            data.index = (data.index + 1) % data.images.length;
+            const img = document.querySelector('#carousel-' + id + ' img');
+            img.style.opacity = '0.5';
+            setTimeout(() => {
+                img.src = data.images[data.index];
+                img.style.opacity = '1';
+            }, 150);
+        }
+
+        // Navegación inteligente (Sticky Auto-hide)
+        let lastScroll = 0;
+        const container = document.getElementById('header-container');
+        window.addEventListener('scroll', () => {
+            const current = window.scrollY;
+            if (current > lastScroll && current > 150) {
+                container.classList.add('header-hidden');
+            } else {
+                container.classList.remove('header-hidden');
+            }
+            lastScroll = current;
+        });
+    </script>
+</body>
+</html>
